@@ -2,6 +2,7 @@
 
 ## 2026-12-29
 
+- **0.5.1 is in the registry**: opengeos/geolibre-plugins#167 merged by aborruso at 10:02 UTC, `plugins.geolibre.app` serves it from 10:06. The held-back 0.5.0 reproduced on web.geolibre.app 3.16.0 (its old pin written by hand): Manage Plugins offers Update, which installs 0.5.1; after a reload Diagnostics is 0.
 - **0.5.1 released**, version number only: GeoLibre 3.14.0 and later hold back an install from the registry made before, or made anew, when the plugin has an `assistant` block ("changed since you last trusted it", opengeos/GeoLibre#4403, fix in opengeos/GeoLibre#4404). With a newer version in the registry Manage Plugins offers **Update**, which clears it; seen on Desktop 3.16.0 with INGV 0.5.0 held back (user's screenshot). First installs stay held back until GeoLibre is fixed. Zip sha256 `73704da29e4993653ae435164f731113e85ae5d276f3a9a72e7c963f5d6d65e5`; `index.js` and `style.css` are those of 0.5.0 apart from the version.
 
 ## 2026-10-27
