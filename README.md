@@ -79,6 +79,19 @@ npm run build:geolibre:dev # development copy, id ingv-geolibre-dev, in geolibre
 npm run package:geolibre   # zip in geolibre-plugin/
 ```
 
+### Try a change in GeoLibre Desktop
+
+The plugin installed from the registry stays installed; a local copy takes its place for as long as you need it.
+
+1. `npm run desktop:local` builds the working tree and copies it into GeoLibre, also from WSL for a GeoLibre on Windows.
+2. Restart GeoLibre Desktop and turn on **INGV Earthquakes (local)** from the Plugins menu.
+3. After another change, run the same command and restart again: the copy does not follow the source by itself.
+4. `npm run desktop:official` removes the copy. Restart, and the released plugin is back.
+
+While the local copy is there, Diagnostics says that the released plugin was skipped because its id is already loaded: that is expected. The development copy (`npm run install:geolibre:dev`) is for a comparison side by side; remove it afterwards, since both declare the same URL parameters.
+
+### More
+
 The build, packaging and install scripts come from [openrndt-geolibre](https://github.com/ondata/openrndt-geolibre). The design notes are in [docs/ui-design.md](docs/ui-design.md), the history in [LOG.md](LOG.md).
 
 ## Licence

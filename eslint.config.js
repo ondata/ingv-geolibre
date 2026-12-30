@@ -10,6 +10,7 @@ export default tseslint.config(
       "dist/**",
       "geolibre-plugin/**",
       "geolibre-plugin-dev/**",
+      "geolibre-plugin-local/**",
       "coverage/**",
       "node_modules/**",
     ],
