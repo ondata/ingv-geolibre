@@ -11,6 +11,8 @@
     "install:geolibre": "npm run build:geolibre && node scripts/install-geolibre-plugin.mjs",
     "build:geolibre:dev": "vite build --config vite.geolibre.config.ts --mode dev",
     "install:geolibre:dev": "npm run build:geolibre:dev && node scripts/install-geolibre-plugin.mjs --bundle geolibre-plugin-dev",
+    "desktop:local": "vite build --config vite.geolibre.config.ts --mode local-copy && node scripts/install-geolibre-plugin.mjs --bundle geolibre-plugin-local",
+    "desktop:official": "node scripts/install-geolibre-plugin.mjs --remove",
     "serve:geolibre": "node scripts/serve-geolibre-plugin.mjs",
     "test": "vitest --run",
     "test:ui": "vitest --ui",

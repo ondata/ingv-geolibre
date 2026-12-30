@@ -15,6 +15,7 @@ dist-ssr
 geolibre-plugin/dist/
 geolibre-plugin/*.zip
 geolibre-plugin-dev/
+geolibre-plugin-local/
 
 # Editor directories and files
 .vscode/*

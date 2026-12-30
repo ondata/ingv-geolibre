@@ -1,4 +1,5 @@
-import { statSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { existsSync, statSync } from "node:fs";
 import { cp, mkdir, readFile, rm, stat } from "node:fs/promises";
 import { homedir } from "node:os";
 import { dirname, join } from "node:path";
@@ -21,12 +22,23 @@ const cliArgs = process.argv.slice(2);
 const bundleIndex = cliArgs.indexOf("--bundle");
 const bundleName = bundleIndex === -1 ? "geolibre-plugin" : cliArgs.splice(bundleIndex, 2)[1];
 if (!bundleName) throw new Error("--bundle requires a folder name.");
+// `--remove` takes the copy out of GeoLibre instead of installing it.
+const removeIndex = cliArgs.indexOf("--remove");
+if (removeIndex !== -1) cliArgs.splice(removeIndex, 1);
 const bundleDir = join(rootDir, bundleName);
 const manifestPath = join(bundleDir, "plugin.json");
 
 const manifest = JSON.parse(await readFile(manifestPath, "utf8"));
 const target = resolveTarget();
 const targetDir = join(target.pluginsDir, manifest.id);
+
+if (removeIndex !== -1) {
+  const installed = existsSync(targetDir);
+  await rm(targetDir, { recursive: true, force: true });
+  console.log(installed ? `Removed ${targetDir}` : `Nothing to remove in ${targetDir}`);
+  console.log("Restart GeoLibre Desktop: it loads the plugin installed from Manage Plugins.");
+  process.exit(0);
+}
 
 await assertBuilt();
 await mkdir(target.pluginsDir, { recursive: true });
@@ -81,8 +93,22 @@ function defaultDesktopPluginsDir() {
   if (process.platform === "darwin") {
     return join(homedir(), "Library", "Application Support", appId, "plugins");
   }
+  const windows = windowsAppDataFromWsl();
+  if (windows && existsSync(join(windows, appId))) return join(windows, appId, "plugins");
   const dataHome = process.env.XDG_DATA_HOME ?? join(homedir(), ".local", "share");
   return join(dataHome, appId, "plugins");
+}
+
+/** From WSL, the app-data folder of the Windows user, where GeoLibre for Windows keeps its plugins; else null. */
+function windowsAppDataFromWsl() {
+  if (!process.env.WSL_DISTRO_NAME) return null;
+  try {
+    const quiet = { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] };
+    const appData = execFileSync("cmd.exe", ["/c", "echo %APPDATA%"], { ...quiet, cwd: "/mnt/c" }).trim();
+    return execFileSync("wslpath", ["-u", appData], quiet).trim();
+  } catch {
+    return null;
+  }
 }
 
 /** Ensure `npm run build:geolibre` has produced the full bundle before copying. */

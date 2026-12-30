@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-30
+
+- **A local build in place of the released plugin in GeoLibre Desktop**: `npm run desktop:local` and `npm run desktop:official`, as in openrndt-geolibre (ondata/openrndt-geolibre#78). The old `-dev` copy was removed from the user's Desktop on 2026-12-29.
+
 ## 2026-12-29
 
 - **0.5.1 is in the registry**: opengeos/geolibre-plugins#167 merged by aborruso at 10:02 UTC, `plugins.geolibre.app` serves it from 10:06. The held-back 0.5.0 reproduced on web.geolibre.app 3.16.0 (its old pin written by hand): Manage Plugins offers Update, which installs 0.5.1; after a reload Diagnostics is 0.
